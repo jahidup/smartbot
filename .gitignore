@@ -27,3 +27,7 @@ coverage/
 
 # skills (workspace-only)
 skills/
+
+# deliverables & local data
+download/
+db/
