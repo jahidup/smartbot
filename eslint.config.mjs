@@ -1,11 +1,12 @@
-import { createRequire } from 'module';
-const require = createRequire(import.meta.url);
+import { FlatCompat } from '@eslint/eslintrc';
 
-/** @type {import('eslint').Linter.Config} */
+const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
+
+/** @type {import('eslint').Linter.Config[]} */
 const config = [
-  ...require('eslint-config-next').flatConfig ?? [],
+  ...compat.extends('next/core-web-vitals', 'next'),
   {
-    ignores: ['node_modules/', '.next/', 'scripts/', 'test/'],
+    ignores: ['node_modules/', '.next/', 'scripts/', 'test/', 'skills/', 'download/', 'upload/'],
   },
   {
     rules: {
